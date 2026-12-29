@@ -7976,6 +7976,14 @@
         if (el('nextMelodicNoteBtn')) {
             el('nextMelodicNoteBtn').addEventListener('click', () => navigateMelodicStudioNote(1));
         }
+        if (el('toggleFloatingSheetHeightBtn')) {
+            el('toggleFloatingSheetHeightBtn').addEventListener('click', () => {
+                const modal = el('floatingHarmonizationModal');
+                if (!modal) return;
+                const expanded = modal.classList.toggle('sheet-expanded');
+                el('toggleFloatingSheetHeightBtn').textContent = expanded ? '⤡' : '⤢';
+            });
+        }
         if (el('dockSideFloatingModalBtn')) {
             el('dockSideFloatingModalBtn').addEventListener('click', () => {
                 const modal = el('floatingHarmonizationModal');
