@@ -487,14 +487,14 @@
 
             <!-- Panel de análisis y armonización de la nota seleccionada -->
             <div id="floatingHarmonizationModal" class="hidden fixed z-50 bg-white text-slate-900 rounded-2xl shadow-2xl border-2 border-indigo-600 w-[95vw] max-w-[540px] max-h-[82vh] flex-col overflow-hidden" style="bottom: 16px; right: 16px;">
-                <div class="flex items-center justify-between gap-2 px-3.5 py-2 bg-indigo-700 text-white">
-                    <span id="activeNoteHeaderTitle" class="text-xs font-extrabold truncate">Análisis de la nota seleccionada</span>
-                    <div class="flex items-center gap-1.5">
-                        <button id="prevMelodicNoteBtn" type="button" class="px-2.5 py-1 rounded bg-white/20 text-white font-bold text-xs cursor-pointer" title="Nota anterior">◀</button>
-                        <button id="nextMelodicNoteBtn" type="button" class="px-2.5 py-1 rounded bg-white/20 text-white font-bold text-xs cursor-pointer" title="Nota siguiente">▶</button>
-                        <button id="toggleFloatingSheetHeightBtn" type="button" class="px-2 py-1 rounded bg-white/20 text-white font-bold text-xs cursor-pointer lg:hidden" title="Expandir / reducir panel">⤢</button>
-                        <button id="dockSideFloatingModalBtn" type="button" class="hidden lg:inline-block px-2 py-1 rounded bg-white/20 text-white font-bold text-xs cursor-pointer" title="Cambiar el lado del panel">⇄ Lado</button>
-                        <button id="closeFloatingHarmonizationModalBtn" type="button" class="px-2.5 py-1 rounded bg-rose-500 text-white font-extrabold text-xs cursor-pointer">✕</button>
+                <div class="flex items-center justify-between gap-1.5 px-3 py-1.5 bg-indigo-700 text-white flex-shrink-0">
+                    <span id="activeNoteHeaderTitle" class="text-[11px] sm:text-xs font-extrabold truncate">Análisis de la nota seleccionada</span>
+                    <div class="flex items-center gap-1 flex-shrink-0">
+                        <button id="prevMelodicNoteBtn" type="button" class="px-2.5 py-1 rounded bg-white/20 text-white font-bold text-xs cursor-pointer border-0" title="Nota anterior">◀</button>
+                        <button id="nextMelodicNoteBtn" type="button" class="px-2.5 py-1 rounded bg-white/20 text-white font-bold text-xs cursor-pointer border-0" title="Nota siguiente">▶</button>
+                        <button id="toggleFloatingModalSizeBtn" type="button" class="px-2 py-1 rounded bg-white/20 text-white font-bold text-xs cursor-pointer border-0" title="Expandir o compactar panel">⤢</button>
+                        <button id="dockSideFloatingModalBtn" type="button" class="hidden lg:inline-block px-2 py-1 rounded bg-white/20 text-white font-bold text-xs cursor-pointer border-0" title="Cambiar el lado del panel">⇄ Lado</button>
+                        <button id="closeFloatingHarmonizationModalBtn" type="button" class="px-2.5 py-1 rounded bg-rose-500 text-white font-extrabold text-xs cursor-pointer border-0">✕</button>
                     </div>
                 </div>
                 <div class="p-3 flex-1 min-h-0 overflow-y-auto space-y-2 text-xs" style="-webkit-overflow-scrolling: touch; overscroll-behavior: contain;">
@@ -545,7 +545,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="floating-sheet-footer flex-shrink-0 border-t border-slate-200 bg-slate-50">
+                <div class="floating-modal-footer flex-shrink-0 border-t border-slate-200 bg-slate-50">
                     <button id="applyAndNextNoteBtn" type="button" class="toolbar-btn bg-emerald-600 text-white" title="Aplicar la opción elegida y analizar la siguiente nota">✅ Aplicar ▶</button>
                     <button id="loadNoteForManualPracticeBtn" type="button" class="toolbar-btn bg-teal-600 text-white" title="Cargar estas voces en el ejercicio principal">✍️ Practicar</button>
                     <button id="playSelectedNoteVoicingBtn" type="button" class="toolbar-btn bg-blue-600 text-white">🔊 Escuchar</button>

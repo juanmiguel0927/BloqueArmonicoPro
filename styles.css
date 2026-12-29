@@ -766,11 +766,8 @@ body.dark-mode td {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    #floatingHarmonizationModal .floating-sheet-footer {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 0.35rem;
-        padding: 0.42rem 0.55rem;
+    #floatingHarmonizationModal .grid-cols-3 {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .analysis-compare-option {
@@ -1230,13 +1227,6 @@ body.dark-mode .app-tools-sidebar {
     border-color: #334155;
 }
 
-.floating-sheet-footer {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.4rem;
-    padding: 0.5rem 0.65rem;
-}
-
 /* Barra de navegación inferior fija tipo app nativa (< 1024px) */
 .mobile-bottom-nav {
     position: fixed;
@@ -1440,45 +1430,56 @@ body.dark-mode .mobile-bottom-nav-item.active::before {
         max-height: 44dvh !important;
         z-index: 840 !important;
         border-radius: 16px !important;
-        transition: max-height 0.2s ease;
     }
 
-    #floatingHarmonizationModal.sheet-expanded {
-        max-height: 70dvh !important;
+    #floatingHarmonizationModal.floating-expanded {
+        max-height: calc(70dvh - env(safe-area-inset-bottom)) !important;
     }
 
-    @media (min-width: 640px) and (max-width: 1023px) {
+    @media (min-width: 768px) {
         #floatingHarmonizationModal {
             left: auto !important;
             right: 12px !important;
+            width: 390px !important;
+            max-width: 46vw !important;
+            max-height: 58dvh !important;
+        }
+        #floatingHarmonizationModal.floating-expanded {
             width: 480px !important;
-            max-width: calc(100vw - 24px) !important;
-            max-height: 48dvh !important;
+            max-width: 65vw !important;
+            max-height: calc(74dvh - env(safe-area-inset-bottom)) !important;
         }
     }
 
-    #floatingHarmonizationModal > .overflow-y-auto {
+    #floatingHarmonizationModal .overflow-y-auto {
         padding: 0.55rem 0.65rem !important;
     }
 
-    .floating-sheet-footer {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 0.35rem;
-        padding: 0.42rem 0.55rem;
-    }
-
-    .floating-sheet-footer button {
-        padding: 0.46rem 0.25rem !important;
-        font-size: 0.72rem !important;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+    #floatingHarmonizationModal #possibleHarmonizationsContainer {
+        max-height: 118px !important;
     }
 
     body.tutorial-active-padding {
         padding-bottom: calc(320px + env(safe-area-inset-bottom)) !important;
     }
+}
+
+/* Pie fijo compacto siempre en 3 columnas horizontales dentro del panel flotante */
+.floating-modal-footer {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.35rem !important;
+    padding: 0.45rem 0.55rem !important;
+}
+
+.floating-modal-footer > button {
+    width: 100%;
+    min-width: 0;
+    padding: 0.46rem 0.25rem !important;
+    font-size: 0.72rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* COMPUTADOR (>= 1024px): oculta barra inferior y muestra dashboard amplio de 2 columnas */

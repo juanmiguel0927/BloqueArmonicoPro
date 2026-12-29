@@ -7976,14 +7976,6 @@
         if (el('nextMelodicNoteBtn')) {
             el('nextMelodicNoteBtn').addEventListener('click', () => navigateMelodicStudioNote(1));
         }
-        if (el('toggleFloatingSheetHeightBtn')) {
-            el('toggleFloatingSheetHeightBtn').addEventListener('click', () => {
-                const modal = el('floatingHarmonizationModal');
-                if (!modal) return;
-                const expanded = modal.classList.toggle('sheet-expanded');
-                el('toggleFloatingSheetHeightBtn').textContent = expanded ? '⤡' : '⤢';
-            });
-        }
         if (el('dockSideFloatingModalBtn')) {
             el('dockSideFloatingModalBtn').addEventListener('click', () => {
                 const modal = el('floatingHarmonizationModal');
@@ -7991,6 +7983,15 @@
                 state.melodicStudio.floatingDockSide = state.melodicStudio.floatingDockSide === 'left' ? 'right' : 'left';
                 modal.style.left = state.melodicStudio.floatingDockSide === 'left' ? '16px' : 'auto';
                 modal.style.right = state.melodicStudio.floatingDockSide === 'right' ? '16px' : 'auto';
+            });
+        }
+        if (el('toggleFloatingModalSizeBtn')) {
+            el('toggleFloatingModalSizeBtn').addEventListener('click', () => {
+                const modal = el('floatingHarmonizationModal');
+                if (!modal) return;
+                const expanded = modal.classList.toggle('floating-expanded');
+                el('toggleFloatingModalSizeBtn').textContent = expanded ? '⤡' : '⤢';
+                el('toggleFloatingModalSizeBtn').title = expanded ? 'Compactar panel para ver la partitura' : 'Expandir panel';
             });
         }
         if (el('closeFloatingHarmonizationModalBtn')) {
