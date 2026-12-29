@@ -7528,7 +7528,7 @@
                 if (state.melodicStudio.isActive) {
                     state.continuityMode = false;
                     renderContinuityPanel();
-                    state.melodicStudio.selectedNoteIdx = 0;
+                    state.melodicStudio.selectedNoteIdx = window.innerWidth < 1024 ? null : 0;
                 }
                 el('mechanicalApproachBtn').classList.toggle('bg-emerald-600', state.melodicStudio.isActive);
                 el('mechanicalApproachBtn').classList.toggle('text-white', state.melodicStudio.isActive);

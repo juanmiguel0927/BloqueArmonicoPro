@@ -496,7 +496,7 @@
                         <button id="closeFloatingHarmonizationModalBtn" type="button" class="px-2.5 py-1 rounded bg-rose-500 text-white font-extrabold text-xs cursor-pointer">✕</button>
                     </div>
                 </div>
-                <div class="p-3 overflow-y-auto space-y-2 text-xs">
+                <div class="p-3 flex-1 min-h-0 overflow-y-auto space-y-2 text-xs" style="-webkit-overflow-scrolling: touch; overscroll-behavior: contain;">
                     <div class="flex flex-wrap items-center justify-between gap-1">
                         <span class="analysis-step-label">Contexto armónico</span>
                         <div id="activeNoteBadgesRow" class="flex flex-wrap gap-1"></div>
@@ -543,11 +543,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="grid grid-cols-3 gap-1.5 pt-1">
-                        <button id="applyAndNextNoteBtn" type="button" class="toolbar-btn bg-emerald-600 text-white" title="Aplicar la opción elegida y analizar la siguiente nota">✅ Aplicar y siguiente ▶</button>
-                        <button id="loadNoteForManualPracticeBtn" type="button" class="toolbar-btn bg-teal-600 text-white" title="Cargar estas voces en el ejercicio principal">✍️ Cargar en el ejercicio</button>
-                        <button id="playSelectedNoteVoicingBtn" type="button" class="toolbar-btn bg-blue-600 text-white">🔊 Escuchar bloque</button>
-                    </div>
+                </div>
+                <div class="flex-shrink-0 grid grid-cols-3 gap-1.5 p-2.5 border-t border-slate-200 bg-slate-50">
+                    <button id="applyAndNextNoteBtn" type="button" class="toolbar-btn bg-emerald-600 text-white text-[11px]" title="Aplicar la opción elegida y analizar la siguiente nota">✅ Aplicar ▶</button>
+                    <button id="loadNoteForManualPracticeBtn" type="button" class="toolbar-btn bg-teal-600 text-white text-[11px]" title="Cargar estas voces en el ejercicio principal">✍️ Practicar</button>
+                    <button id="playSelectedNoteVoicingBtn" type="button" class="toolbar-btn bg-blue-600 text-white text-[11px]">🔊 Escuchar</button>
                 </div>
             </div>
         </div>

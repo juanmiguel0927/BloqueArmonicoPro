@@ -1427,7 +1427,8 @@ body.dark-mode .mobile-bottom-nav-item.active::before {
         right: 8px !important;
         left: 8px !important;
         width: auto !important;
-        max-height: calc(74vh - env(safe-area-inset-bottom)) !important;
+        max-height: calc(74dvh - env(safe-area-inset-bottom)) !important;
+        z-index: 840 !important;
     }
 
     body.tutorial-active-padding {
