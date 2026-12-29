@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bloque Armónico Pro: Herramienta de Entrenamiento</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎹</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,8 +132,8 @@
     </div>
 
     <!-- Contenedor Principal -->
-    <div id="mainAppContainer" class="container compact-mode hidden">
-        <div class="flex flex-col items-center">
+    <div id="mainAppContainer" class="container compact-mode hidden" data-mobile-tab="bloque">
+        <div class="flex flex-col items-center min-w-0 w-full">
             <div class="flex items-center gap-2 flex-wrap justify-center">
                 <h1 class="text-xl sm:text-2xl font-extrabold text-center m-0">Bloque Armónico Pro</h1>
                 <span id="studioActiveTopBadge" class="hidden bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">🎶 Armonizaciones &amp; Análisis Melódico</span>
@@ -147,8 +147,8 @@
         </div>
 
         <!-- Barra Superior Minimalista -->
-        <div id="statusBar" class="bar-row">
-            <div class="flex flex-wrap items-center justify-center gap-1.5">
+        <div id="statusBar" class="bar-row min-w-0">
+            <div class="flex flex-wrap items-center justify-center gap-1.5 min-w-0">
                 <div id="userProfileBadge" class="stat-pill text-indigo-700 cursor-pointer" title="Cambiar Perfil (U)">👤 <span id="currentUserName">Invitado</span></div>
                 <div class="stat-pill text-amber-700" title="Racha por realización diaria">🔥 <span id="streakCounter">0</span>d</div>
                 <div class="stat-pill">
@@ -161,7 +161,7 @@
                     <span id="sessionRemainingBadge" class="hidden ml-1 px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 font-mono text-[11px]"></span>
                 </div>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <div class="flex flex-wrap items-center justify-center gap-1.5 min-w-0">
                 <button id="replayAudioButton" type="button" class="toolbar-btn bg-blue-600 text-white">🔊 Escuchar</button>
                 <button id="toggleQuickToolsBtn" type="button" class="toolbar-btn bg-slate-700 text-white" aria-expanded="false" aria-controls="topQuickToolsBar">🧰 Herramientas</button>
                 <button id="darkModeButton" type="button" class="icon-pill-btn bg-slate-200 text-slate-800" title="Modo Oscuro (D)">🌙</button>
@@ -169,28 +169,15 @@
             </div>
         </div>
 
-        <!-- Barra Superior Plegable de Utilidades -->
-        <div id="topQuickToolsBar" class="bottom-quick-tools-bar hidden" aria-label="Herramientas y utilidades">
-            <button id="openLeadSheetLibraryBtn" type="button" class="toolbar-btn bg-amber-500 text-white" title="Banco de Estándares de Jazz (Atajo: N)">🎷 Estándares</button>
-            <button id="dictationModeBtn" type="button" class="toolbar-btn bg-slate-100 text-slate-800">👂 Dictado</button>
-            <button id="pdfReferenceBtn" type="button" class="toolbar-btn bg-blue-100 text-blue-800">📘 Guía</button>
-            <button id="errorBankButton" type="button" class="toolbar-btn bg-rose-600 text-white" title="Banco de Errores (W)">🔄 Errores (<span id="errorBankCount">0</span>)</button>
-            <button id="viewHistoryButton" type="button" class="toolbar-btn bg-indigo-600 text-white" title="Estadísticas (V)">📊 Estadísticas</button>
-            <button id="badgesButton" type="button" class="toolbar-btn bg-amber-500 text-white" title="Medallas (L)">🏆 Medallas</button>
-            <button id="customChallengeButton" type="button" class="toolbar-btn bg-purple-600 text-white" title="Reto a Medida (E)">🎯 Reto</button>
-            <div id="midiStatusBadge" class="stat-pill text-emerald-700 cursor-pointer">🎹 MIDI: <span id="midiStatusText">Conectar</span></div>
-            <button id="settingsButton" type="button" class="toolbar-btn bg-slate-200 text-slate-800" title="Ajustes (S)">⚙️ Ajustes</button>
-            <button id="switchUserButton" type="button" class="toolbar-btn bg-yellow-500 text-white" title="Cambiar Usuario (U)">👥 Usuario</button>
-            <button id="shortcutsButton" type="button" class="toolbar-btn bg-teal-600 text-white" title="Atajos de Teclado (K)">⌨️ Atajos</button>
-            <button id="showTutorialButton" type="button" class="toolbar-btn bg-blue-600 text-white" title="Tutorial (H)">❓ Tutorial</button>
-        </div>
-
-        <!-- Selector de Modo Principal (3 Modos Separados) -->
-        <div id="mainModeTabs" class="mode-tabs-bar" role="tablist" aria-label="Modos principales">
-            <button id="modeTabBloqueBtn" type="button" class="mode-tab-btn active" data-mode="bloque">🎹 Bloque Armónico</button>
-            <button id="modeTabContinuityBtn" type="button" class="mode-tab-btn" data-mode="continuity">🎼 Continuidad Armónica</button>
-            <button id="modeTabHarmonizationsBtn" type="button" class="mode-tab-btn" data-mode="harmonizations">🎶 Armonizaciones</button>
-        </div>
+        <!-- Dashboard Responsivo: 1 columna por pestaña en móvil (<1024px) | 2 columnas amplias en computador (>=1024px) -->
+        <div id="appDashboardGrid" class="app-dashboard-grid">
+            <div id="appMainWorkspace" class="app-main-workspace min-w-0">
+                <!-- Selector de Modo Principal (Visible en Desktop >= 1024px; en Móvil se usa la Barra Inferior) -->
+                <div id="mainModeTabs" class="mode-tabs-bar" role="tablist" aria-label="Modos principales">
+                    <button id="modeTabBloqueBtn" type="button" class="mode-tab-btn active" data-mode="bloque">🎹 Bloque Armónico</button>
+                    <button id="modeTabContinuityBtn" type="button" class="mode-tab-btn" data-mode="continuity">🎼 Continuidad Armónica</button>
+                    <button id="modeTabHarmonizationsBtn" type="button" class="mode-tab-btn" data-mode="harmonizations">🎶 Armonizaciones</button>
+                </div>
 
         <!-- Barra de Niveles Visible SOLO para Bloque Armónico -->
         <div id="bloqueLevelsBar" class="bar-row flex-col gap-2">
@@ -576,7 +563,8 @@
             <div id="continuityPrevChordInfo" class="text-[11px] font-bold text-teal-900 bg-white/80 px-2.5 py-1.5 rounded-lg border border-teal-500/20"></div>
         </div>
 
-        <!-- Sección Principal: Rejilla de Voces y Gran Pentagrama -->
+        <!-- Sección de Práctica Principal: Rejilla, Gran Pentagrama, Controles y Acciones -->
+        <div id="practiceWorkspaceSection" class="flex flex-col gap-3 min-w-0 w-full">
         <div id="displaySection">
             <div id="questionArea">
                 <p id="chordConstructionPrompt" class="text-sm font-extrabold text-blue-600 mb-2 m-0">Construye el acorde (agudo ➔ grave):</p>
@@ -636,7 +624,52 @@
             <button id="changeQuestionButton" type="button" class="bg-indigo-600">🔄 Cambiar Ejercicio</button>
             <button id="nextExerciseButton" type="button" class="bg-blue-600 w-full basis-full">➡️ Siguiente Ejercicio</button>
         </div>
+        </div><!-- /#practiceWorkspaceSection -->
+            </div><!-- /#appMainWorkspace -->
+
+            <!-- Columna Lateral en Desktop (>=1024px) / Pestaña "Más" en Móvil (<1024px) -->
+            <aside id="appToolsSidebar" class="app-tools-sidebar min-w-0" aria-label="Herramientas y utilidades">
+                <div class="app-tools-sidebar-header">
+                    <span class="text-xs font-extrabold uppercase tracking-wide text-blue-700">🧰 Herramientas y Utilidades</span>
+                    <span class="text-[11px] opacity-70">Acceso rápido</span>
+                </div>
+                <div id="topQuickToolsBar" class="bottom-quick-tools-bar" aria-label="Herramientas y utilidades">
+                    <button id="openLeadSheetLibraryBtn" type="button" class="toolbar-btn bg-amber-500 text-white" title="Banco de Estándares de Jazz (Atajo: N)">🎷 Estándares</button>
+                    <button id="dictationModeBtn" type="button" class="toolbar-btn bg-slate-100 text-slate-800">👂 Dictado</button>
+                    <button id="pdfReferenceBtn" type="button" class="toolbar-btn bg-blue-100 text-blue-800">📘 Guía</button>
+                    <button id="errorBankButton" type="button" class="toolbar-btn bg-rose-600 text-white" title="Banco de Errores (W)">🔄 Errores (<span id="errorBankCount">0</span>)</button>
+                    <button id="viewHistoryButton" type="button" class="toolbar-btn bg-indigo-600 text-white" title="Estadísticas (V)">📊 Estadísticas</button>
+                    <button id="badgesButton" type="button" class="toolbar-btn bg-amber-500 text-white" title="Medallas (L)">🏆 Medallas</button>
+                    <button id="customChallengeButton" type="button" class="toolbar-btn bg-purple-600 text-white" title="Reto a Medida (E)">🎯 Reto</button>
+                    <div id="midiStatusBadge" class="stat-pill text-emerald-700 cursor-pointer">🎹 MIDI: <span id="midiStatusText">Conectar</span></div>
+                    <button id="settingsButton" type="button" class="toolbar-btn bg-slate-200 text-slate-800" title="Ajustes (S)">⚙️ Ajustes</button>
+                    <button id="switchUserButton" type="button" class="toolbar-btn bg-yellow-500 text-white" title="Cambiar Usuario (U)">👥 Usuario</button>
+                    <button id="shortcutsButton" type="button" class="toolbar-btn bg-teal-600 text-white" title="Atajos de Teclado (K)">⌨️ Atajos</button>
+                    <button id="showTutorialButton" type="button" class="toolbar-btn bg-blue-600 text-white" title="Tutorial (H)">❓ Tutorial</button>
+                </div>
+            </aside>
+        </div><!-- /#appDashboardGrid -->
     </div>
+
+    <!-- Barra de Navegación Inferior Fija Tipo App Nativa (Móvil y Tablet < 1024px) -->
+    <nav id="mobileBottomNav" class="mobile-bottom-nav hidden" role="tablist" aria-label="Navegación principal móvil">
+        <button type="button" class="mobile-bottom-nav-item active" data-mobile-nav="bloque" role="tab" aria-selected="true">
+            <span class="mobile-bottom-nav-icon" aria-hidden="true">🎹</span>
+            <span class="mobile-bottom-nav-label">Bloque</span>
+        </button>
+        <button type="button" class="mobile-bottom-nav-item" data-mobile-nav="continuity" role="tab" aria-selected="false">
+            <span class="mobile-bottom-nav-icon" aria-hidden="true">🎼</span>
+            <span class="mobile-bottom-nav-label">Continuidad</span>
+        </button>
+        <button type="button" class="mobile-bottom-nav-item" data-mobile-nav="harmonizations" role="tab" aria-selected="false">
+            <span class="mobile-bottom-nav-icon" aria-hidden="true">🎶</span>
+            <span class="mobile-bottom-nav-label">Armonizar</span>
+        </button>
+        <button type="button" class="mobile-bottom-nav-item" data-mobile-nav="more" role="tab" aria-selected="false">
+            <span class="mobile-bottom-nav-icon" aria-hidden="true">🧰</span>
+            <span class="mobile-bottom-nav-label">Más</span>
+        </button>
+    </nav>
 
     <!-- Punto 10: Modal de Evaluación e Historial de Partituras de Continuidad Armónica (8 Compases) -->
     <div id="continuitySummaryModalOverlay" class="modal-overlay">

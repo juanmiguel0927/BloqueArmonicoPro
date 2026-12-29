@@ -1082,3 +1082,271 @@ body.dark-mode .mode-tab-btn.active {
     background-color: #3b82f6;
     color: #ffffff;
 }
+
+/* ==========================================================================
+   LAYOUT RESPONSIVO: BOTTOM NAV NATIVA (< 1024px) & DASHBOARD 2 COLUMNAS (>= 1024px)
+   ========================================================================== */
+#mainAppContainer {
+    overflow-x: hidden;
+    min-width: 0;
+}
+
+.app-dashboard-grid {
+    width: 100%;
+    min-width: 0;
+}
+
+.app-main-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.app-tools-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 0.75rem;
+}
+
+.app-tools-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.app-tools-sidebar .bottom-quick-tools-bar {
+    display: grid;
+    margin-bottom: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+body.dark-mode .app-tools-sidebar {
+    background-color: #0f172a;
+    border-color: #334155;
+}
+
+/* Barra de navegación inferior fija tipo app nativa (< 1024px) */
+.mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 850;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.2rem;
+    padding: 0.36rem 0.4rem max(0.48rem, env(safe-area-inset-bottom)) 0.4rem;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(203, 213, 225, 0.9);
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.1);
+}
+
+body.dark-mode .mobile-bottom-nav {
+    background: rgba(15, 23, 42, 0.86);
+    border-top-color: rgba(71, 85, 105, 0.75);
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.42);
+}
+
+.mobile-bottom-nav-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.38rem 0.2rem;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-bottom-nav-item:active {
+    transform: scale(0.95);
+}
+
+.mobile-bottom-nav-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.mobile-bottom-nav-label {
+    font-size: 0.66rem;
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.mobile-bottom-nav-item.active {
+    background: rgba(37, 99, 235, 0.14);
+    color: #2563eb;
+}
+
+.mobile-bottom-nav-item.active::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    width: 24px;
+    height: 3px;
+    border-radius: 999px;
+    background: #2563eb;
+}
+
+body.dark-mode .mobile-bottom-nav-item {
+    color: #94a3b8;
+}
+
+body.dark-mode .mobile-bottom-nav-item.active {
+    background: rgba(59, 130, 246, 0.22);
+    color: #60a5fa;
+}
+
+body.dark-mode .mobile-bottom-nav-item.active::before {
+    background: #60a5fa;
+}
+
+/* MÓVIL Y TABLET (< 1024px): pestañas exclusivas, 100% ancho, sin scroll infinito ni desborde */
+@media (max-width: 1023px) {
+    #mainAppContainer,
+    #mainAppContainer.compact-mode {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 0.65rem 0.65rem calc(5.8rem + env(safe-area-inset-bottom)) 0.65rem;
+        overflow-x: hidden;
+    }
+
+    #mainModeTabs,
+    #toggleQuickToolsBtn {
+        display: none !important;
+    }
+
+    #questionArea,
+    #staffArea {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .app-dashboard-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    /* Mostrar solo la sección de la pestaña activa */
+    #mainAppContainer[data-mobile-tab="bloque"] #appToolsSidebar,
+    #mainAppContainer[data-mobile-tab="continuity"] #appToolsSidebar,
+    #mainAppContainer[data-mobile-tab="harmonizations"] #appToolsSidebar {
+        display: none !important;
+    }
+
+    #mainAppContainer[data-mobile-tab="harmonizations"]:not(.studio-practice-open) #practiceWorkspaceSection {
+        display: none !important;
+    }
+
+    #mainAppContainer[data-mobile-tab="more"] #appMainWorkspace {
+        display: none !important;
+    }
+
+    #mainAppContainer[data-mobile-tab="more"] #appToolsSidebar {
+        display: flex !important;
+    }
+
+    #mainAppContainer[data-mobile-tab="more"] .app-tools-sidebar .bottom-quick-tools-bar {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+        #mainAppContainer[data-mobile-tab="more"] .app-tools-sidebar .bottom-quick-tools-bar {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    #mainAppContainer[data-mobile-tab="more"] .app-tools-sidebar .bottom-quick-tools-bar > * {
+        padding: 0.72rem 0.45rem !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* Evitar que el tutorial o panel flotante queden tapados por la barra inferior */
+    #tutorialModal:not(.tutorial-modal-top) {
+        bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+
+    #floatingHarmonizationModal {
+        bottom: calc(4.75rem + env(safe-area-inset-bottom)) !important;
+        right: 8px !important;
+        left: 8px !important;
+        width: auto !important;
+        max-height: calc(74vh - env(safe-area-inset-bottom)) !important;
+    }
+
+    body.tutorial-active-padding {
+        padding-bottom: calc(320px + env(safe-area-inset-bottom)) !important;
+    }
+}
+
+/* COMPUTADOR (>= 1024px): oculta barra inferior y muestra dashboard amplio de 2 columnas */
+@media (min-width: 1024px) {
+    .mobile-bottom-nav,
+    #toggleQuickToolsBtn {
+        display: none !important;
+    }
+
+    #mainAppContainer,
+    #mainAppContainer.compact-mode {
+        max-width: 1420px;
+        width: 97%;
+        padding: 1.15rem 1.25rem;
+    }
+
+    .app-dashboard-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 305px;
+        gap: 1rem;
+        align-items: start;
+    }
+
+    .app-tools-sidebar {
+        display: flex !important;
+        position: sticky;
+        top: 0.75rem;
+    }
+
+    .app-tools-sidebar .bottom-quick-tools-bar {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+    }
+
+    .app-tools-sidebar .bottom-quick-tools-bar > * {
+        padding: 0.55rem 0.35rem !important;
+        font-size: 0.75rem !important;
+    }
+}

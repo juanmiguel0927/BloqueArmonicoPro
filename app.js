@@ -8565,6 +8565,8 @@
                 detectSelector: '#topQuickToolsBar button, #midiStatusBadge',
                 prepare: () => {
                     ensureTutorialMode('bloque');
+                    el('mainAppContainer')?.setAttribute('data-mobile-tab', 'more');
+                    syncMobileBottomNav('more');
                     setPanelVisible('topQuickToolsBar', 'toggleQuickToolsBtn', true, '▲ Ocultar', '🧰 Herramientas');
                     setPanelVisible('bloqueAdvancedOptions', 'toggleBloqueOptionsBtn', false, '✕ Ocultar', '🎛️ Opciones', true);
                 },
@@ -9482,6 +9484,31 @@
         }
     }
 
+    function syncMobileBottomNav(overrideTab = null) {
+        const container = el('mainAppContainer');
+        const bottomNav = el('mobileBottomNav');
+        const isMainVisible = Boolean(container && !container.classList.contains('hidden'));
+        if (bottomNav) {
+            bottomNav.classList.toggle('hidden', !isMainVisible);
+        }
+        if (!container) return;
+
+        const modeTab = state.melodicStudio?.isActive
+            ? 'harmonizations'
+            : (state.continuityMode ? 'continuity' : 'bloque');
+        const activeTab = overrideTab || modeTab;
+        container.setAttribute('data-mobile-tab', activeTab);
+        if (activeTab !== 'harmonizations') {
+            container.classList.remove('studio-practice-open');
+        }
+
+        document.querySelectorAll('#mobileBottomNav .mobile-bottom-nav-item').forEach(btn => {
+            const isAct = btn.dataset.mobileNav === activeTab;
+            btn.classList.toggle('active', isAct);
+            btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+    }
+
     function syncMainModeTabs() {
         const isHarmonizations = Boolean(state.melodicStudio?.isActive);
         const isContinuity = Boolean(state.continuityMode) && !isHarmonizations;
@@ -9491,6 +9518,7 @@
         el('modeTabContinuityBtn')?.classList.toggle('active', isContinuity);
         el('modeTabHarmonizationsBtn')?.classList.toggle('active', isHarmonizations);
         el('bloqueLevelsBar')?.classList.toggle('hidden', !isBloque);
+        syncMobileBottomNav();
     }
 
     function initMainModeTabs() {
@@ -9522,6 +9550,44 @@
             }
             syncMainModeTabs();
         });
+
+        document.querySelectorAll('#mobileBottomNav .mobile-bottom-nav-item').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.mobileNav;
+                if (target === 'bloque') {
+                    el('modeTabBloqueBtn')?.click();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (target === 'continuity') {
+                    el('modeTabContinuityBtn')?.click();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (target === 'harmonizations') {
+                    el('modeTabHarmonizationsBtn')?.click();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (target === 'more') {
+                    syncMobileBottomNav('more');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Al pulsar "Cargar en el ejercicio" dentro de Armonizaciones en móvil, mostrar el bloque de práctica
+        el('loadNoteForManualPracticeBtn')?.addEventListener('click', () => {
+            el('mainAppContainer')?.classList.add('studio-practice-open');
+        });
+
+        // Sincronizar visibilidad de la barra inferior cuando se abre/cierra la sesión principal
+        const mainContainer = el('mainAppContainer');
+        if (mainContainer && typeof MutationObserver !== 'undefined') {
+            const obs = new MutationObserver(() => {
+                const isVis = !mainContainer.classList.contains('hidden');
+                el('mobileBottomNav')?.classList.toggle('hidden', !isVis);
+            });
+            obs.observe(mainContainer, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        // Al usar herramientas que activan modos desde "Más" en móvil, volver automáticamente a su pestaña
+        el('dictationModeBtn')?.addEventListener('click', () => setTimeout(() => syncMobileBottomNav(), 20));
+        el('errorBankButton')?.addEventListener('click', () => setTimeout(() => syncMobileBottomNav(), 20));
 
         el('mechanicalApproachBtn')?.addEventListener('click', () => setTimeout(syncMainModeTabs, 0));
         el('continuityModeBtn')?.addEventListener('click', () => setTimeout(syncMainModeTabs, 0));
