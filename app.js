@@ -9482,6 +9482,24 @@
                 toolsToggleBtn.textContent = willShow ? '▲ Ocultar' : '🧰 Herramientas';
             });
         }
+
+        const secActionsBtn = el('toggleSecondaryActionsBtn');
+        const secActionsGroup = el('secondaryActionsGroup');
+        if (secActionsBtn && secActionsGroup) {
+            secActionsBtn.addEventListener('click', () => {
+                const willOpen = !secActionsGroup.classList.contains('open');
+                secActionsGroup.classList.toggle('open', willOpen);
+                secActionsBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                secActionsBtn.textContent = willOpen ? '▲ Menos' : '⋯ Más';
+            });
+            secActionsGroup.querySelectorAll('button').forEach(b => {
+                b.addEventListener('click', () => {
+                    secActionsGroup.classList.remove('open');
+                    secActionsBtn.setAttribute('aria-expanded', 'false');
+                    secActionsBtn.textContent = '⋯ Más';
+                });
+            });
+        }
     }
 
     function syncMobileBottomNav(overrideTab = null) {

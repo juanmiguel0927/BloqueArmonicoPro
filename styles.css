@@ -1133,6 +1133,95 @@ body.dark-mode .mode-tab-btn.active {
     background: transparent;
 }
 
+/* Bloques pedagógicos en "Más" (Móvil) y Barra Lateral (Desktop) */
+.tools-pedagogical-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.tools-group-card {
+    background-color: var(--bg-container);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.tools-group-title {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.tools-group-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.tools-group-grid > * {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+    padding: 0.56rem 0.35rem !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.dark-mode .tools-group-card {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+/* Guía visual de 3 pasos en Armonizaciones */
+.studio-pedagogical-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.38rem 0.55rem;
+    border-radius: 10px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    font-size: 0.72rem;
+    color: var(--text-main);
+}
+
+.studio-step-chip {
+    background: var(--bg-container);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 999px;
+    padding: 0.18rem 0.55rem;
+    font-weight: 700;
+}
+
+.studio-step-arrow {
+    font-weight: 800;
+    color: #059669;
+}
+
+/* Acciones jerarquizadas: en desktop todo visible; en móvil menú "⋯ Más" desplegable */
+.secondary-actions-group {
+    display: contents;
+}
+
+.action-btn-more-toggle {
+    display: none;
+}
+
 body.dark-mode .app-tools-sidebar {
     background-color: #0f172a;
     border-color: #334155;
@@ -1277,21 +1366,55 @@ body.dark-mode .mobile-bottom-nav-item.active::before {
         display: flex !important;
     }
 
-    #mainAppContainer[data-mobile-tab="more"] .app-tools-sidebar .bottom-quick-tools-bar {
-        display: grid !important;
+    #mainAppContainer[data-mobile-tab="more"] .tools-group-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.5rem;
     }
 
-    @media (min-width: 640px) {
-        #mainAppContainer[data-mobile-tab="more"] .app-tools-sidebar .bottom-quick-tools-bar {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-    }
-
-    #mainAppContainer[data-mobile-tab="more"] .app-tools-sidebar .bottom-quick-tools-bar > * {
+    #mainAppContainer[data-mobile-tab="more"] .tools-group-grid > * {
         padding: 0.72rem 0.45rem !important;
         font-size: 0.8rem !important;
+    }
+
+    /* Jerarquía limpia de acciones en móvil: Confirmar + Borrar + ⋯ Más + Siguiente */
+    .action-btn-more-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 1 88px !important;
+    }
+
+    .secondary-actions-group {
+        display: none;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+        padding: 0.5rem;
+        border-radius: 10px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-color);
+    }
+
+    .secondary-actions-group.open {
+        display: grid;
+    }
+
+    .secondary-actions-group button {
+        flex: none !important;
+        width: 100%;
+        padding: 0.52rem 0.45rem !important;
+        font-size: 0.78rem !important;
+    }
+
+    /* Barra superior más compacta en celular */
+    #statusBar {
+        padding: 0.45rem 0.55rem !important;
+        gap: 0.35rem !important;
+    }
+
+    #statusBar .stat-pill {
+        padding: 0.22rem 0.48rem;
+        font-size: 0.71rem;
     }
 
     /* Evitar que el tutorial o panel flotante queden tapados por la barra inferior */

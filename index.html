@@ -271,7 +271,15 @@
         <button id="continuityModeBtn" type="button" class="hidden"></button>
 
         <!-- Panel de Armonizaciones & Análisis Melódico (Organizado para Móvil y Desktop) -->
-        <div id="melodicAnalysisStudioPanel" class="hidden flex-col gap-2 p-2.5 sm:p-3 bg-emerald-50/70 rounded-xl border-2 border-emerald-500/40 text-xs w-full">
+        <div id="melodicAnalysisStudioPanel" class="hidden flex-col gap-2 p-2.5 sm:p-3 bg-emerald-50/70 rounded-xl border-2 border-emerald-500/40 text-xs w-full min-w-0">
+            <!-- Guía visual de 3 pasos pedagógicos -->
+            <div class="studio-pedagogical-steps" aria-label="Flujo de armonización en 3 pasos">
+                <span class="studio-step-chip"><strong>1.</strong> Elige frase</span>
+                <span class="studio-step-arrow" aria-hidden="true">➔</span>
+                <span class="studio-step-chip"><strong>2.</strong> Toca una nota</span>
+                <span class="studio-step-arrow" aria-hidden="true">➔</span>
+                <span class="studio-step-chip"><strong>3.</strong> Edita o exporta</span>
+            </div>
             <!-- Fila 1: Selección rápida de frase y botones de paneles -->
             <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-emerald-500/30 pb-2">
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -614,38 +622,56 @@
 
         <div id="piano-container" class="piano-container hidden"></div>
 
-        <!-- Botones de Acción -->
+        <!-- Botones de Acción (Jerarquizados en móvil: principales visibles + menú secundario) -->
         <div id="actionButtonsGroup" class="action-buttons-group">
-            <button id="confirmAnswerButton" type="button" class="bg-green-600">✅ Confirmar (Enter)</button>
-            <button id="undoLastNoteButton" type="button" class="bg-amber-600">⬅️ Borrar Última</button>
-            <button id="clearAllSelectionButton" type="button" class="bg-gray-500">🗑️ Borrar Todo</button>
-            <button id="hintButton" type="button" class="bg-yellow-500">💡 Pista</button>
-            <button id="showAnswerButton" type="button" class="bg-red-600">👁️ Mostrar Respuesta</button>
-            <button id="changeQuestionButton" type="button" class="bg-indigo-600">🔄 Cambiar Ejercicio</button>
-            <button id="nextExerciseButton" type="button" class="bg-blue-600 w-full basis-full">➡️ Siguiente Ejercicio</button>
+            <button id="confirmAnswerButton" type="button" class="bg-green-600 action-btn-primary">✅ Confirmar (Enter)</button>
+            <button id="undoLastNoteButton" type="button" class="bg-amber-600 action-btn-primary">⬅️ Borrar Última</button>
+            <button id="toggleSecondaryActionsBtn" type="button" class="bg-slate-600 action-btn-more-toggle" aria-expanded="false" aria-controls="secondaryActionsGroup">⋯ Más</button>
+            <div id="secondaryActionsGroup" class="secondary-actions-group">
+                <button id="clearAllSelectionButton" type="button" class="bg-gray-500">🗑️ Borrar Todo</button>
+                <button id="hintButton" type="button" class="bg-yellow-500">💡 Pista</button>
+                <button id="showAnswerButton" type="button" class="bg-red-600">👁️ Mostrar Respuesta</button>
+                <button id="changeQuestionButton" type="button" class="bg-indigo-600">🔄 Cambiar Ejercicio</button>
+            </div>
+            <button id="nextExerciseButton" type="button" class="bg-blue-600 w-full basis-full action-btn-next">➡️ Siguiente Ejercicio</button>
         </div>
         </div><!-- /#practiceWorkspaceSection -->
             </div><!-- /#appMainWorkspace -->
 
-            <!-- Columna Lateral en Desktop (>=1024px) / Pestaña "Más" en Móvil (<1024px) -->
+            <!-- Columna Lateral en Desktop (>=1024px) / Pestaña "Más" Agrupada en 3 Bloques Pedagógicos en Móvil (<1024px) -->
             <aside id="appToolsSidebar" class="app-tools-sidebar min-w-0" aria-label="Herramientas y utilidades">
                 <div class="app-tools-sidebar-header">
-                    <span class="text-xs font-extrabold uppercase tracking-wide text-blue-700">🧰 Herramientas y Utilidades</span>
-                    <span class="text-[11px] opacity-70">Acceso rápido</span>
+                    <span class="text-xs font-extrabold uppercase tracking-wide text-blue-700">🧰 Herramientas y Perfil</span>
+                    <span class="text-[11px] opacity-70">Organizado por tema</span>
                 </div>
-                <div id="topQuickToolsBar" class="bottom-quick-tools-bar" aria-label="Herramientas y utilidades">
-                    <button id="openLeadSheetLibraryBtn" type="button" class="toolbar-btn bg-amber-500 text-white" title="Banco de Estándares de Jazz (Atajo: N)">🎷 Estándares</button>
-                    <button id="dictationModeBtn" type="button" class="toolbar-btn bg-slate-100 text-slate-800">👂 Dictado</button>
-                    <button id="pdfReferenceBtn" type="button" class="toolbar-btn bg-blue-100 text-blue-800">📘 Guía</button>
-                    <button id="errorBankButton" type="button" class="toolbar-btn bg-rose-600 text-white" title="Banco de Errores (W)">🔄 Errores (<span id="errorBankCount">0</span>)</button>
-                    <button id="viewHistoryButton" type="button" class="toolbar-btn bg-indigo-600 text-white" title="Estadísticas (V)">📊 Estadísticas</button>
-                    <button id="badgesButton" type="button" class="toolbar-btn bg-amber-500 text-white" title="Medallas (L)">🏆 Medallas</button>
-                    <button id="customChallengeButton" type="button" class="toolbar-btn bg-purple-600 text-white" title="Reto a Medida (E)">🎯 Reto</button>
-                    <div id="midiStatusBadge" class="stat-pill text-emerald-700 cursor-pointer">🎹 MIDI: <span id="midiStatusText">Conectar</span></div>
-                    <button id="settingsButton" type="button" class="toolbar-btn bg-slate-200 text-slate-800" title="Ajustes (S)">⚙️ Ajustes</button>
-                    <button id="switchUserButton" type="button" class="toolbar-btn bg-yellow-500 text-white" title="Cambiar Usuario (U)">👥 Usuario</button>
-                    <button id="shortcutsButton" type="button" class="toolbar-btn bg-teal-600 text-white" title="Atajos de Teclado (K)">⌨️ Atajos</button>
-                    <button id="showTutorialButton" type="button" class="toolbar-btn bg-blue-600 text-white" title="Tutorial (H)">❓ Tutorial</button>
+                <div id="topQuickToolsBar" class="tools-pedagogical-groups" aria-label="Herramientas y utilidades">
+                    <section class="tools-group-card">
+                        <h4 class="tools-group-title text-blue-700">📚 Estudio y Teoría</h4>
+                        <div class="tools-group-grid">
+                            <button id="pdfReferenceBtn" type="button" class="toolbar-btn bg-blue-100 text-blue-800">📘 Guía</button>
+                            <button id="openLeadSheetLibraryBtn" type="button" class="toolbar-btn bg-amber-500 text-white" title="Banco de Estándares de Jazz (Atajo: N)">🎷 Estándares</button>
+                            <button id="showTutorialButton" type="button" class="toolbar-btn bg-blue-600 text-white" title="Tutorial (H)">❓ Tutorial</button>
+                            <button id="shortcutsButton" type="button" class="toolbar-btn bg-teal-600 text-white" title="Atajos de Teclado (K)">⌨️ Atajos</button>
+                        </div>
+                    </section>
+                    <section class="tools-group-card">
+                        <h4 class="tools-group-title text-purple-700">🎯 Entrenamiento Especial</h4>
+                        <div class="tools-group-grid">
+                            <button id="dictationModeBtn" type="button" class="toolbar-btn bg-slate-100 text-slate-800">👂 Dictado</button>
+                            <button id="errorBankButton" type="button" class="toolbar-btn bg-rose-600 text-white" title="Banco de Errores (W)">🔄 Errores (<span id="errorBankCount">0</span>)</button>
+                            <button id="customChallengeButton" type="button" class="toolbar-btn bg-purple-600 text-white" title="Reto a Medida (E)">🎯 Reto</button>
+                            <div id="midiStatusBadge" class="stat-pill text-emerald-700 cursor-pointer">🎹 MIDI: <span id="midiStatusText">Conectar</span></div>
+                        </div>
+                    </section>
+                    <section class="tools-group-card">
+                        <h4 class="tools-group-title text-emerald-700">👤 Perfil y Sesión</h4>
+                        <div class="tools-group-grid">
+                            <button id="viewHistoryButton" type="button" class="toolbar-btn bg-indigo-600 text-white" title="Estadísticas (V)">📊 Estadísticas</button>
+                            <button id="badgesButton" type="button" class="toolbar-btn bg-amber-500 text-white" title="Medallas (L)">🏆 Medallas</button>
+                            <button id="settingsButton" type="button" class="toolbar-btn bg-slate-200 text-slate-800" title="Ajustes (S)">⚙️ Ajustes</button>
+                            <button id="switchUserButton" type="button" class="toolbar-btn bg-yellow-500 text-white" title="Cambiar Usuario (U)">👥 Usuario</button>
+                        </div>
+                    </section>
                 </div>
             </aside>
         </div><!-- /#appDashboardGrid -->
